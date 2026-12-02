@@ -1,0 +1,30 @@
+======================================================================================
+PROPER LEAKAGE-FREE NESTED CROSS-VALIDATION RESULTS (WDBC DATASET, 5x5 STRATIFIED CV)
+======================================================================================
+
+1. Comparison Across Nested-CV Models (Outer-Fold Mean ± Sample SD, %)
+--------------------------------------------------------------------------------------
+                Nested-CV Pipeline Accuracy (%) Precision (%)   Recall (%) Specificity (%) F1-score (%)  ROC-AUC (%) Pooled ROC-AUC
+ Unified Nested-CV (Best Pipeline) 98.24 ± 1.07  99.08 ± 1.26 96.23 ± 3.91    99.44 ± 0.77 97.58 ± 1.52 99.54 ± 0.69         0.9950
+               Nested-CV SVM (RBF) 98.07 ± 1.44  99.08 ± 1.26 95.77 ± 4.77    99.44 ± 0.77 97.32 ± 2.06 99.58 ± 0.70         0.9953
+     Nested-CV Logistic Regression 96.84 ± 1.33  96.38 ± 3.69 95.29 ± 3.70    97.76 ± 2.35 95.74 ± 1.76 99.61 ± 0.56         0.9945
+Nested-CV Soft-Voting (LR+SVM+MLP) 97.72 ± 1.82  99.07 ± 1.27 94.84 ± 5.56    99.44 ± 0.77 96.82 ± 2.63 99.58 ± 0.68         0.9951
+                     Nested-CV MLP 97.54 ± 1.14  98.63 ± 2.04 94.82 ± 4.21    99.16 ± 1.26 96.61 ± 1.63 99.48 ± 0.86         0.9925
+              Nested-CV ExtraTrees 96.66 ± 1.68  96.29 ± 2.79 94.82 ± 5.35    97.77 ± 1.86 95.44 ± 2.38 99.43 ± 0.52         0.9929
+                 Nested-CV XGBoost 96.31 ± 1.45  95.78 ± 1.73 94.33 ± 5.18    97.48 ± 1.16 94.96 ± 2.07 99.35 ± 0.60         0.9928
+
+2. Unified Model-Selecting Nested-CV: Per-Fold Winning Configurations & Outer Metrics
+--------------------------------------------------------------------------------------
+ Outer_Fold Selected_Estimator  Inner_CV_ROC_AUC  Accuracy  Precision  Recall  Specificity  F1-score  ROC-AUC                                                                           Best_Inner_Config
+          1                SVC             99.60     99.12      97.73  100.00        98.59     98.85    99.97           SVC | StandardScaler | SelectKBest(k=25) | {'clf__C': 2.0, 'clf__gamma': 'scale'}
+          2                SVC             99.65     96.49     100.00   90.70       100.00     95.12    99.54                                SVC | PowerTransformer | {'clf__C': 1.0, 'clf__gamma': 0.05}
+          3                SVC             99.93     98.25     100.00   95.24       100.00     97.56    98.35           SVC | StandardScaler | SelectKBest(k=20) | {'clf__C': 2.0, 'clf__gamma': 'scale'}
+          4      MLPClassifier             99.73     99.12      97.67  100.00        98.61     98.82    99.90 MLPClassifier | PowerTransformer | {'clf__alpha': 0.5, 'clf__hidden_layer_sizes': (64, 32)}
+          5                SVC             99.67     98.23     100.00   95.24       100.00     97.56    99.97                                SVC | PowerTransformer | {'clf__C': 5.0, 'clf__gamma': 0.01}
+
+3. Unified Nested-CV Pooled Out-of-Fold Confusion Matrix (N = 569, Malignant = 1)
+--------------------------------------------------------------------------------------
+TN (Benign correct)   : 355
+FP (Benign -> Malig.) : 2
+FN (Missed Malignant) : 8
+TP (Malignant found)  : 204
